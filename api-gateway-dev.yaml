@@ -1,0 +1,21 @@
+server:
+  port: 8091
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: venue-service
+              uri: lb://VENUE-SERVICE
+              predicates:
+                - Path=/venue/**
+            - id: event-service
+              uri: lb://EVENT-SERVICE
+              predicates:
+                - Path=/event/**
+            - id: resource-service
+              uri: lb://RESOURCE-SERVICE
+              predicates:
+                - Path=/resource/**
