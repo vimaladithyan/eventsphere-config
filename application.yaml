@@ -4,3 +4,7 @@ eureka:
       defaultZone: http://localhost:8090/eureka/
     register-with-eureka: true
     fetch-registry: true
+  instance:
+    # Register with the host IP instead of the machine hostname so internal
+    # calls (Feign/WebClient) do not depend on hostname DNS resolution.
+    prefer-ip-address: true
