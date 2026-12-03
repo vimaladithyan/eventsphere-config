@@ -15,6 +15,13 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
         format_sql: true
+  cloud:
+    openfeign:
+      client:
+        config:
+          RESOURCE-SERVICE:
+            connect-timeout: 2000
+            read-timeout: 3000
 
 resilience4j:
   circuitbreaker:
