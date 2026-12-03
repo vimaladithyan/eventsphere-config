@@ -30,3 +30,15 @@ resilience4j:
         ignore-exceptions:
           - org.springframework.web.server.ResponseStatusException
           - org.springframework.web.client.HttpClientErrorException
+
+management:
+  health:
+    circuitbreakers:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,circuitbreakers,circuitbreakerevents
+  endpoint:
+    health:
+      show-details: always
