@@ -38,7 +38,7 @@ resilience4j:
           - org.springframework.web.server.ResponseStatusException
           - org.springframework.web.client.HttpClientErrorException
 
-       resourceAllocate:
+      resourceAllocate:
         sliding-window-type: COUNT_BASED
         sliding-window-size: 10
         minimum-number-of-calls: 5
