@@ -2,6 +2,17 @@ server:
   port: 8094
 
 spring:
+  kafka:
+    consumer:
+      group-id: resource-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.trusted.packages: "*"
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.RESOURCE_SERVICE.dto.EventCancelledEvent
   datasource:
     url: jdbc:mysql://localhost:3306/event_tek?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: ${DB_USERNAME:root}
@@ -46,3 +57,8 @@ management:
   endpoint:
     health:
       show-details: always
+
+app:
+  kafka:
+    topic:
+      event-cancelled: event-cancelled

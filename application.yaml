@@ -8,3 +8,7 @@ eureka:
     # Register with the host IP instead of the machine hostname so internal
     # calls (Feign/WebClient) do not depend on hostname DNS resolution.
     prefer-ip-address: true
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
