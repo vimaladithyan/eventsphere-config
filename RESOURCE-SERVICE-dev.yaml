@@ -3,6 +3,11 @@ server:
 
 spring:
   kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.add.type.headers: false
     consumer:
       group-id: resource-service-group
       auto-offset-reset: earliest
@@ -12,7 +17,7 @@ spring:
         spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
         spring.json.trusted.packages: "*"
         spring.json.use.type.headers: false
-        spring.json.value.default.type: com.RESOURCE_SERVICE.dto.EventCancelledEvent
+        spring.json.value.default.type: com.RESOURCE_SERVICE.dto.ResourceKafkaMessage
   datasource:
     url: jdbc:mysql://localhost:3306/event_tek?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: ${DB_USERNAME:root}
@@ -62,3 +67,5 @@ app:
   kafka:
     topic:
       event-cancelled: event-cancelled
+      resource-allocation-requested: resource-allocation-requested
+      resource-allocation-result: resource-allocation-result
