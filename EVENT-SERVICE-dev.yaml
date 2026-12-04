@@ -104,3 +104,6 @@ app:
       event-cancelled: event-cancelled
       resource-allocation-requested: resource-allocation-requested
       resource-allocation-result: resource-allocation-result
+
+  jpa:
+    show-sql: false
